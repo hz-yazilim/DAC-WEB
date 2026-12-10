@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#07040F;
+  --surface:#120A28;
+  --surface-2:#1A0F3A;
+  --line:rgba(180,140,255,.24);
+  --ink:#FFF8FF;
+  --muted:#C6B9E8;
+  --purple:#8B5CFF;
+  --blue:#2E9DFF;
+  --pink:#FF2E9A;
+  --lime:#BFFF3C;
+  --aura-1:#8B5CFF;
+  --aura-2:#2E9DFF;
+  --aura-3:#FF2E9A;
+  --safe-area-inset-top:0px;
+}
+[data-power="blue"]{
+  --aura-1:#2E9DFF;
+  --aura-2:#00E5FF;
+  --aura-3:#8B5CFF;
+  --purple:#2E9DFF;
+  --pink:#00E5FF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+.font-display{font-family:"Unbounded",system-ui,sans-serif}
+.font-mono2{font-family:"JetBrains Mono",monospace}
+.display{font-family:"Unbounded",system-ui,sans-serif;line-height:.86;letter-spacing:-.055em;font-weight:900}
+.grad-text{background:linear-gradient(92deg,var(--aura-1),var(--aura-2) 48%,var(--aura-3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(139,92,255,.42))}
+.glass{background:linear-gradient(145deg,rgba(25,15,55,.88),rgba(9,5,22,.94));border:1px solid var(--line);backdrop-filter:blur(14px)}
+.neon-btn{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,var(--aura-1),var(--aura-2) 52%,var(--aura-3));box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 12px 42px rgba(139,92,255,.42),0 0 28px rgba(46,157,255,.28);transition:transform .25s ease,filter .25s ease}
+.neon-btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.15)}
+.neon-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s ease}
+.neon-btn:hover:after{transform:translateX(120%)}
+.ghost-btn{border:1px solid rgba(46,157,255,.65);box-shadow:0 0 22px rgba(46,157,255,.16),inset 0 0 22px rgba(46,157,255,.08);transition:.25s}
+.ghost-btn:hover{box-shadow:0 0 34px rgba(255,46,154,.3);border-color:var(--pink);transform:translateY(-2px)}
+.pill{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.035);transition:.2s}
+.pill.active{background:linear-gradient(90deg,var(--aura-1),var(--aura-2));box-shadow:0 0 24px rgba(139,92,255,.45);border-color:transparent;color:white}
+.pill:hover{border-color:var(--aura-2);transform:translateY(-1px)}
+.card{transition:transform .18s ease,border-color .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(255,46,154,.62);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 38px rgba(139,92,255,.22)}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.12) 50%,transparent 58%);opacity:0;transition:.5s}
+.card:hover:after{opacity:1}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,35px) scale(1.15)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-60px,-45px) scale(.92)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(255,46,154,.55)}50%{box-shadow:0 0 0 8px rgba(255,46,154,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shootingStar{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(32deg) scaleX(.15)}
+  6%{opacity:1}
+  58%{opacity:1}
+  100%{opacity:0;transform:translate3d(-280px,190px,0) rotate(32deg) scaleX(1)}
+}
+@keyframes flamePulse{
+  0%,100%{transform:translate(-50%,-50%) scale(.86);opacity:.72}
+  50%{transform:translate(-50%,-50%) scale(1.22);opacity:1}
+}
+@keyframes emberRise{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.55)}
+  10%{opacity:1}
+  78%{opacity:.85}
+  100%{opacity:0;transform:translate3d(28px,-340px,0) scale(1.25)}
+}
+@keyframes flameFlicker{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.9}
+  33%{transform:translate(-48%,-50%) scale(1.08);opacity:1}
+  66%{transform:translate(-52%,-50%) scale(.94);opacity:.8}
+}
+.rise{animation:rise .7s ease both}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.spin-slow{animation:spinSlow 18s linear infinite}
+.marquee-track{animation:marquee 22s linear infinite;white-space:nowrap}
+.aura1{animation:drift1 13s ease-in-out infinite}
+.aura2{animation:drift2 16s ease-in-out infinite}
+.caret:after{content:"▌";color:var(--pink);animation:blink 1s steps(1) infinite;margin-left:4px}
+.vertical-jp{writing-mode:vertical-rl;letter-spacing:.25em}
+.bar{height:10px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}
+.bar > div{height:100%;background:linear-gradient(90deg,var(--aura-1),var(--aura-2),var(--aura-3));box-shadow:0 0 18px var(--aura-2);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+input,textarea{outline:none}
+input:focus,textarea:focus{border-color:var(--aura-2)!important;box-shadow:0 0 0 3px rgba(46,157,255,.18),0 0 24px rgba(46,157,255,.16)}
+.no-scrollbar::-webkit-scrollbar{display:none}
+::selection{background:var(--pink);color:white}
+
+/* Hero — alevli karakter, kayan yıldız, kor */
+.shooting-star{
+  position:absolute;
+  width:118px;
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 62%,rgba(140,210,255,1));
+  box-shadow:0 0 12px rgba(160,210,255,.9),0 0 22px rgba(255,255,255,.45);
+  opacity:0;
+  animation:shootingStar 5.4s linear infinite;
+  will-change:transform,opacity;
+}
+.flame-orb{
+  position:absolute;
+  border-radius:9999px;
+  background:radial-gradient(circle,rgba(255,236,170,.98) 0%,rgba(255,140,30,.95) 26%,rgba(255,58,24,.72) 52%,rgba(255,30,90,.28) 72%,transparent 76%);
+  filter:blur(10px);
+  animation:flamePulse 2.1s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+.flame-core{
+  position:absolute;
+  border-radius:9999px;
+  background:radial-gradient(circle,#fff7d6 0%,#ffb03a 42%,#ff3d18 78%,transparent 80%);
+  filter:blur(2px);
+  animation:flameFlicker 1.4s ease-in-out infinite;
+}
+.ember{
+  position:absolute;
+  bottom:8%;
+  border-radius:9999px;
+  background:radial-gradient(circle,#fff3b0 0%,#ff9a2e 55%,#ff3d18 100%);
+  box-shadow:0 0 10px 2px rgba(255,140,30,.75);
+  animation:emberRise 4.6s linear infinite;
+  will-change:transform,opacity;
+}
+.hero-title{
+  text-shadow:0 5px 26px rgba(0,0,0,.72),0 0 30px rgba(255,122,26,.42),0 0 78px rgba(255,46,154,.34);
+}
+@media (prefers-reduced-motion: reduce){
+  .shooting-star,.flame-orb,.flame-core,.ember{animation:none}
+  .shooting-star,.ember{opacity:0}
+}
