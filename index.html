@@ -1,304 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Domain Takip ve SSL Kontrol Paneli | Digital Asset Center</title>
-<meta name="description" content="Domain bitiş tarihi takibi, SSL sertifika kontrolü, DNS, güvenlik, SEO ve performans taraması tek panelde. Ücretsiz başlayın, yenilemeleri kaçırmayın.">
-<meta name="keywords" content="domain takip, alan adı bitiş tarihi takibi, ssl sertifika kontrolü, ssl süresi takip, web sitesi güvenlik taraması, seo analiz aracı, site hız testi, dns kontrol, spf dkim dmarc kontrol, dijital varlık yönetimi, digital asset center">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HZ Yazılım | Bağımsız Yazılım Geliştirici</title>
+<meta name="description" content="HZ Yazılım — web ve mobil uygulamalar geliştiren bağımsız yazılım stüdyosu. Projeler, geliştirme yaklaşımı ve iletişim.">
 <meta name="author" content="HZ Yazılım">
-<meta name="application-name" content="Digital Asset Center">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b1020">
 <link rel="canonical" href="https://dacweb.tr/">
-<link rel="alternate" hreflang="tr" href="https://dacweb.tr/">
-<link rel="alternate" hreflang="x-default" href="https://dacweb.tr/">
-<!-- Google Search Console doğrulamasını HTML etiketi ile yaptıysanız etiketi buraya ekleyin: <meta name="google-site-verification" content="..."> -->
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0a1020">
-<meta name="color-scheme" content="dark">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DAC">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Digital Asset Center">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Domain Takip ve SSL Kontrol Paneli | Digital Asset Center">
-<meta property="og:description" content="Domain bitiş tarihi, SSL süresi, DNS, güvenlik, SEO ve performans taramaları tek panelde. Ücretsiz başlayın.">
+<meta property="og:site_name" content="HZ Yazılım">
+<meta property="og:title" content="HZ Yazılım | Bağımsız Yazılım Geliştirici">
+<meta property="og:description" content="Fikirleri sade, kullanışlı ve güvenilir dijital ürünlere dönüştürüyorum.">
 <meta property="og:url" content="https://dacweb.tr/">
-<meta property="og:image" content="https://dacweb.tr/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="Digital Asset Center logosu">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Domain Takip ve SSL Kontrol Paneli | Digital Asset Center">
-<meta name="twitter:description" content="Domain bitiş tarihi, SSL süresi, DNS, güvenlik, SEO ve performans taramaları tek panelde. Ücretsiz başlayın.">
-<meta name="twitter:image" content="https://dacweb.tr/icon-512.png">
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<script src="/js/i18n.js?v=20261101a"></script>
-<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=20261101g">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dacweb.tr/#website","url":"https://dacweb.tr/","name":"Digital Asset Center","alternateName":["DAC","Digital Asset Center DAC"],"inLanguage":["tr","en"],"publisher":{"@id":"https://dacweb.tr/#org"}},{"@type":"Organization","@id":"https://dacweb.tr/#org","name":"HZ Yazılım","url":"https://dacweb.tr/hakkimizda","logo":{"@type":"ImageObject","url":"https://dacweb.tr/icon-512.png","width":512,"height":512},"email":"hz.yazilimm@gmail.com","sameAs":["https://hz-yazilim.github.io"]},{"@type":"WebApplication","@id":"https://dacweb.tr/#app","name":"Digital Asset Center","url":"https://dacweb.tr/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"tr","description":"Domain bitiş tarihi, SSL sertifikası, DNS, web güvenliği, SEO ve performans taramalarını tek panelden yapan dijital varlık yönetim aracı.","image":"https://dacweb.tr/icon-512.png","publisher":{"@id":"https://dacweb.tr/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY","description":"Ücretsiz plan"},"featureList":["Domain bitiş tarihi takibi","SSL sertifikası süre kontrolü","DNS ve e-posta güvenliği (SPF, DKIM, DMARC) denetimi","Web sitesi güvenlik başlıkları taraması","SEO analizi","Performans ve hız ölçümü","CSV ve JSON rapor dışa aktarma"]}]}</script>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2c;--line:#26334b;--muted:#a5b1c7;--text:#f4f7ff;--blue:#7c9cff;--mint:#72e0c0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a2a4b 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:5;background:#090e1bdc;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:850;letter-spacing:-.7px;font-size:19px}.brand span{color:var(--blue)}.links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:white}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;background:linear-gradient(135deg,#91aaff,#6d88ed);color:#081020;font-weight:750;font-size:14px;box-shadow:0 8px 28px #718ef333}.hero{padding:112px 0 94px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:13px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 14px var(--mint)}h1{font-size:clamp(42px,7vw,76px);line-height:1.06;letter-spacing:-3.5px;max-width:850px;margin:24px 0}.gradient{background:linear-gradient(100deg,#fff 15%,#a8baff 60%,#72e0c0);background-clip:text;color:transparent}.lead{font-size:19px;color:var(--muted);max-width:650px;margin:0 0 30px}.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.secondary{padding:10px 16px;border:1px solid var(--line);border-radius:12px;color:#dce5f7;font-weight:650;font-size:14px}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:58px;color:#8492ac;font-size:13px}.meta b{color:#dce5f7;font-weight:650}.section{padding:76px 0;border-top:1px solid #ffffff10}.kicker{font-size:12px;letter-spacing:1.8px;color:var(--blue);font-weight:800;text-transform:uppercase}.section h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:10px 0 12px}.sub{color:var(--muted);max-width:650px;margin:0 0 32px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:25px;border:1px solid var(--line);background:linear-gradient(145deg,#141f34d9,#0e1728d9);border-radius:18px;min-height:180px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#718ef388}.tag{display:inline-block;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.card h3{font-size:21px;margin:12px 0 7px}.card p{color:var(--muted);margin:0;font-size:14px}.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}.about p{color:var(--muted)}.principles{display:grid;gap:12px}.principle{padding:16px 18px;border:1px solid var(--line);border-radius:13px;background:#111a2c}.principle b{display:block;font-size:14px}.principle span{color:var(--muted);font-size:13px}.contact{padding:34px;border:1px solid #50648d;background:linear-gradient(130deg,#182746,#111a2c);border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:24px}.contact h2{margin:0 0 7px}.contact p{margin:0;color:var(--muted)}footer{padding:28px 0;color:#7f8ba2;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:#c5d0e4}
+@media(max-width:700px){.links{display:none}.nav{height:66px}.hero{padding:82px 0 68px}h1{letter-spacing:-2px}.lead{font-size:17px}.grid,.about{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.meta{gap:14px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"HZ Yazılım","url":"https://dacweb.tr/","email":"hz.yazilimm@gmail.com","jobTitle":"Bağımsız Yazılım Geliştirici","sameAs":["https://github.com/hz-yazilim","https://hz-yazilim.github.io"]}</script>
 </head>
-<body class="init">
-<div id="landing">
-<header class="lp-head" id="lp-top">
-<div class="lp-wrap lp-bar">
-<a class="lp-brand" href="/" aria-label="Digital Asset Center"><span class="logo"><i data-lucide="shield"></i></span><b>Digital Asset Center</b></a>
-<nav class="lp-nav" aria-label="Sayfa bölümleri"><a href="#ozellikler" data-go="ozellikler">Özellikler</a><a href="#nasil" data-go="nasil">Nasıl çalışır?</a><a href="#onizleme" data-go="onizleme">Önizleme</a><a href="#paketler" data-go="paketler">Paketler</a><a href="#sss" data-go="sss">SSS</a></nav>
-<div class="lp-act"><div class="langsw" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div><a class="btn s lp-hide-s" href="#giris" data-login="login">Giriş yap</a><a class="btn p s" href="#kayit" data-login="register">Ücretsiz başla</a></div>
-</div>
-</header>
-
-<main>
-<section class="lp-hero" aria-labelledby="lp-h1">
-<div class="lp-wrap">
-<span class="lp-kicker">Digital Asset Center • DAC-WEB</span>
-<h1 id="lp-h1">Tüm dijital varlıklarınız tek merkezde</h1>
-<p class="lp-lead">DAC-WEB; web sitelerinizi, alan adlarınızı, SSL sertifikalarınızı, sunucularınızı, e-posta güvenliğinizi, mobil uygulamalarınızı ve yazılım aboneliklerinizi tek panelden tarar, puanlar ve süresi dolmadan sizi uyarır.</p>
-<div class="lp-radar" aria-hidden="true">
-<div class="rd-wrap">
-<div class="rd-ring"></div><div class="rd-ring r2"></div><div class="rd-ring r3"></div>
-<div class="rd-sweep"></div>
-<div class="rd-dot d1"><i data-lucide="globe"></i></div><div class="rd-dot d2"><i data-lucide="lock"></i></div><div class="rd-dot d3"><i data-lucide="server"></i></div><div class="rd-dot d4"><i data-lucide="mail"></i></div>
-<div class="rd-center"><b>D<span>AC</span></b></div>
-</div>
-<div class="rd-bar"><div class="rd-fill"></div></div>
-</div>
-<p class="hint lp-note" id="lp-note">3 gün ücretsiz deneme, kart bilgisi istenmez.</p>
-<div class="lp-cta"><a class="btn" href="#giris" data-login="login">Giriş yap</a><a class="btn" href="#paketler" data-go="paketler">Paketleri incele</a></div>
-<ul class="lp-trust" aria-label="Öne çıkanlar"><li><i data-lucide="shield-check"></i>Google ile güvenli giriş</li><li><i data-lucide="credit-card"></i>TL ve USD ödeme</li><li><i data-lucide="languages"></i>Türkçe ve İngilizce</li><li><i data-lucide="smartphone"></i>Telefona yüklenebilir (PWA)</li></ul>
-</div>
-</section>
-
-<section class="lp-sec" id="tanitim" aria-labelledby="lp-about-h">
-<div class="lp-wrap lp-split">
-<div>
-<h2 id="lp-about-h">DAC-WEB nedir, ne işe yarar?</h2>
-<p class="lp-p">Digital Asset Center (DAC-WEB), şirketlerin ve bireylerin sahip olduğu dijital varlıkları tek bir yerden izlemesini sağlayan bir tarama ve takip uygulamasıdır. Varlıklarınızı bir kez eklersiniz; DAC bunları düzenli olarak kontrol eder, sorunları önem sırasına göre listeler ve süresi dolmak üzere olan kayıtları önceden haber verir.</p>
-<p class="lp-p">Alan adı süresinin dolması, unutulan bir SSL sertifikası ya da açık kalan bir sunucu portu gibi sorunlar çoğu zaman müşteri şikâyet ettiğinde fark edilir. DAC bunları siz fark etmeden önce yakalamak için vardır.</p>
-</div>
-<ul class="lp-checks">
-<li><i data-lucide="check"></i>Domain ve SSL bitiş tarihlerini takip eder</li>
-<li><i data-lucide="check"></i>Güvenlik, SEO ve performans bulgularını puanlar</li>
-<li><i data-lucide="check"></i>Her bulgu için nasıl düzeltileceğini açıklar</li>
-<li><i data-lucide="check"></i>Sonuçları CSV veya JSON olarak indirmenizi sağlar</li>
-<li><i data-lucide="check"></i>Önceki taramalarla karşılaştırarak iyileşmeyi gösterir</li>
-</ul>
-</div>
-</section>
-
-<section class="lp-sec lp-alt" id="ozellikler" aria-labelledby="lp-feat-h">
-<div class="lp-wrap">
-<h2 id="lp-feat-h">Özellikler</h2>
-<p class="lp-sub">Dijital varlıklarınızın her katmanı için ayrı bir tarama.</p>
-<div class="lp-grid">
-<article class="lp-card"><div class="ico" style="color:#3b82f6"><i data-lucide="globe"></i></div><h3>Web sitesi</h3><p>Erişim, yanıt süresi, temel SEO ve güvenlik başlıklarını kontrol eder.</p></article>
-<article class="lp-card"><div class="ico" style="color:#8b5cf6"><i data-lucide="link-2"></i></div><h3>Domain</h3><p>DNS kayıtlarını, kayıt kuruluşunu ve bitiş tarihini izler; süresi dolmadan haber verir.</p></article>
-<article class="lp-card"><div class="ico" style="color:#10b981"><i data-lucide="lock"></i></div><h3>SSL</h3><p>Sertifika geçerliliği, kalan gün, zincir ve TLS gücü tek bakışta görünür.</p></article>
-<article class="lp-card"><div class="ico" style="color:#f59e0b"><i data-lucide="hard-drive"></i></div><h3>Hosting</h3><p>Sağlayıcı, ülke, CDN/DDoS koruması ve IPv6 durumunu gösterir.</p></article>
-<article class="lp-card"><div class="ico" style="color:#06b6d4"><i data-lucide="server"></i></div><h3>Sunucu</h3><p>Açık port taramasıyla internete açık riskli servisleri bulur.</p></article>
-<article class="lp-card"><div class="ico" style="color:#22c55e"><i data-lucide="activity"></i></div><h3>Uptime</h3><p>Ardışık denemelerle erişilebilirlik ve gecikmeyi ölçer.</p></article>
-<article class="lp-card"><div class="ico" style="color:#eab308"><i data-lucide="gauge"></i></div><h3>Performans</h3><p>Sayfa hızı, sıkıştırma, önbellek ve HTTP/2 desteğini analiz eder.</p></article>
-<article class="lp-card"><div class="ico" style="color:#14b8a6"><i data-lucide="mail"></i></div><h3>E-posta</h3><p>SPF, DKIM ve DMARC kayıtlarıyla sahte e-posta korumanızı denetler.</p></article>
-<article class="lp-card"><div class="ico" style="color:#0ea5e9"><i data-lucide="smartphone"></i></div><h3>Mobil uygulama</h3><p>Google Play ve App Store'da yayın durumunu, puanı ve güncellemeleri izler.</p></article>
-<article class="lp-card"><div class="ico" style="color:#64748b"><i data-lucide="git-branch"></i></div><h3>Kod deposu</h3><p>GitHub deposunun aktiflik, lisans ve topluluk sağlığını kontrol eder.</p></article>
-<article class="lp-card"><div class="ico" style="color:#ec4899"><i data-lucide="layers"></i></div><h3>SaaS abonelik</h3><p>Yenileme tarihi, maliyet ve kullanım takibiyle unutulan abonelikleri yakalar.</p></article>
-<article class="lp-card"><div class="ico" style="color:#d946ef"><i data-lucide="fingerprint"></i></div><h3>Marka koruması</h3><p>Benzer alan adlarını ve farklı uzantı kayıtlarını bulur; kimlik avı riskini azaltır.</p></article>
-</div>
-<p class="hint lp-center">Ayrıca SEO, güvenlik başlıkları, API ve Google Analytics denetimleri de aynı panelde.</p>
-</div>
-</section>
-
-<section class="lp-sec" id="nasil" aria-labelledby="lp-how-h">
-<div class="lp-wrap">
-<h2 id="lp-how-h">Nasıl çalışır?</h2>
-<p class="lp-sub">Dört adımda tüm varlıklarınız kontrol altında.</p>
-<ol class="lp-steps">
-<li><span class="lp-n">1</span><h3>Üye ol</h3><p>Google hesabınızla ya da e-posta adresinizle saniyeler içinde hesap oluşturun.</p></li>
-<li><span class="lp-n">2</span><h3>Varlığını ekle</h3><p>Alan adı, web sitesi, sunucu, uygulama ya da aboneliğinizi ekleyin.</p></li>
-<li><span class="lp-n">3</span><h3>Analiz başlat</h3><p>İstediğiniz tarama türünü seçin; sonuçlar puan ve bulgu listesi olarak gelir.</p></li>
-<li><span class="lp-n">4</span><h3>Sonuçları takip et</h3><p>Bildirimleri açın, yenileme takvimini izleyin ve iyileşmeyi karşılaştırın.</p></li>
-</ol>
-</div>
-</section>
-
-<section class="lp-sec lp-alt" id="onizleme" aria-labelledby="lp-prev-h">
-<div class="lp-wrap">
-<h2 id="lp-prev-h">Canlı platform ön izlemesi</h2>
-<p class="lp-sub">Panelin gerçek bileşenleriyle hazırlanmış örnek görünüm. Gösterilen veriler örnektir.</p>
-<div class="lp-shot" role="img" aria-label="Digital Asset Center panelinden örnek görünüm">
-<div class="lp-shot-bar"><i></i><i></i><i></i><span>dacweb.tr</span></div>
-<div class="lp-shot-body">
-<div class="grid">
-<div class="card stat"><div class="top"><div class="ico" style="color:#8b9bb8"><i data-lucide="database"></i></div><span class="tag">12/25 kullanımda</span></div><div class="num">12</div><div class="lbl">Toplam Varlık</div></div>
-<div class="card stat"><div class="top"><div class="ico" style="color:#8b9bb8"><i data-lucide="activity"></i></div><span class="tag">Son 30 gün</span></div><div class="num">48</div><div class="lbl">Tarama Sayısı</div></div>
-<div class="card stat"><div class="top"><div class="ico" style="color:#f59e0b"><i data-lucide="shield-alert"></i></div><span class="tag">2 kritik</span></div><div class="num">5</div><div class="lbl">Sorun Tespit</div></div>
-</div>
-<div class="lp-shot-cols">
-<div class="card"><b>Yaklaşan Yenilemeler</b>
-<div class="item"><div class="ico" style="color:#10b981"><i data-lucide="lock"></i></div><div class="g"><b>ornek.com</b><span>SSL bitişi</span></div><span class="badge bd">6 gün kaldı</span></div>
-<div class="item"><div class="ico" style="color:#8b5cf6"><i data-lucide="link-2"></i></div><div class="g"><b>ornek.net</b><span>Domain bitişi</span></div><span class="badge wn">24 gün kaldı</span></div>
-<div class="item"><div class="ico" style="color:#ec4899"><i data-lucide="layers"></i></div><div class="g"><b>Örnek Bulut Aboneliği</b><span>Abonelik yenileme</span></div><span class="badge ok">51 gün kaldı</span></div>
-</div>
-<div class="card lp-score"><b>Güvenlik puanı</b>
-<div class="ring" style="--p:86;--rc:var(--ok)"><span>86</span></div>
-<div class="find"><span class="badge wn">Uyarı</span><span>Content-Security-Policy başlığı yok</span></div>
-<div class="find"><span class="badge ok">Başarılı kontrol</span><span>HSTS etkin</span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="lp-sec" id="neden" aria-labelledby="lp-why-h">
-<div class="lp-wrap">
-<h2 id="lp-why-h">Neden DAC-WEB?</h2>
-<p class="lp-sub">Birden fazla dijital varlığı tek merkezden yönetmenin avantajları.</p>
-<div class="lp-grid lp-grid-3">
-<article class="lp-card"><div class="ico"><i data-lucide="layout-grid"></i></div><h3>Her şey tek yerde</h3><p>Siteler, alan adları, sertifikalar, sunucular ve abonelikler için ayrı araçlar ve tablolar arasında gezmeyin.</p></article>
-<article class="lp-card"><div class="ico"><i data-lucide="bell-ring"></i></div><h3>Süresi dolmadan haber alın</h3><p>Yenileme takvimi ve tarayıcı bildirimleriyle bitiş tarihlerini kaçırmayın.</p></article>
-<article class="lp-card"><div class="ico"><i data-lucide="list-checks"></i></div><h3>Önce en önemlisi</h3><p>Bulgular önem sırasına göre puanlanır; her biri için nasıl düzeltileceği açıklanır.</p></article>
-<article class="lp-card"><div class="ico"><i data-lucide="users"></i></div><h3>Ajanslar ve ekipler için</h3><p>Müşteri projeleri, ekip kayıtları ve toplu tarama ile çok sayıda varlığı düzenli yönetin.</p></article>
-<article class="lp-card"><div class="ico"><i data-lucide="smartphone"></i></div><h3>Her cihazda</h3><p>Telefona yüklenebilen web uygulaması olarak çalışır; karanlık temasıyla gece kullanımına uygundur.</p></article>
-<article class="lp-card"><div class="ico"><i data-lucide="shield-check"></i></div><h3>Verileriniz sizin</h3><p>Verilerinizi dilediğiniz zaman indirebilir, hesabınızı ve tüm verilerinizi kalıcı olarak silebilirsiniz.</p></article>
-</div>
-</div>
-</section>
-
-<section class="lp-sec lp-alt" id="paketler" aria-labelledby="lp-plans-h">
-<div class="lp-wrap">
-<h2 id="lp-plans-h">Paketler</h2>
-<p class="lp-sub">İhtiyacınıza göre büyüyen, güncel paketler ve fiyatlar.</p>
-<div class="lp-ctrl">
-<div class="seg" id="lp-cur" role="group" aria-label="Para birimi"><button type="button" data-cur="TRY" class="on">TL</button><button type="button" data-cur="USD">USD</button></div>
-<div class="seg" id="lp-cyc" role="group" aria-label="Faturalama dönemi"><button type="button" data-cyc="monthly" class="on">Aylık</button><button type="button" data-cyc="yearly">Yıllık</button></div>
-</div>
-<p class="hint lp-center" id="lp-yearnote"></p>
-<div class="plans lp-plans" id="lp-plans"></div>
-<p class="hint lp-center">Ödemeler PayTR güvenli ödeme sayfasında alınır; kart bilgisi bu sitede saklanmaz. Ayrıntılar için <a href="/mesafeli-satis">Mesafeli Satış Sözleşmesi</a> ve <a href="/iade-iptal">İptal ve İade</a> sayfalarına bakın.</p>
-</div>
-</section>
-
-<section class="lp-sec" id="sss" aria-labelledby="lp-faq-h">
-<div class="lp-wrap lp-narrow">
-<h2 id="lp-faq-h">Sık sorulan sorular</h2>
-<div class="lp-faq">
-<details><summary>Verilerim güvende mi?</summary><p>Verileriniz hesabınıza bağlı olarak saklanır ve yalnızca kimliği doğrulanmış isteklerle erişilir. Tarayıcıdan veritabanına doğrudan erişim kapalıdır; tüm işlemler sunucu tarafında yetki kontrolünden geçer.</p></details>
-<details><summary>Her siteyi tarayabilir miyim?</summary><p>Yalnızca sahibi olduğunuz ya da yazılı izniniz bulunan hedefleri tarayın. Devlet/kamu kurumları ve büyük platformlara ait alan adları güvenlik nedeniyle taranamaz; yetkisiz tarama yasal sorumluluk doğurabilir.</p></details>
-<details><summary>Analiz nasıl çalışır?</summary><p>Eklediğiniz varlık için seçtiğiniz tür (domain, SSL, güvenlik, SEO, performans vb.) çalıştırılır. Sonuç bir puan ve önem sırasına göre sıralı bulgu listesi olarak gelir; her bulgunun yanında düzeltme önerisi bulunur. Tarama süresi hedefin yanıt hızına ve tarama türüne göre değişir.</p></details>
-<details><summary>Nasıl üye olurum?</summary><p>Google hesabınızla tek tıkla ya da e-posta ve şifrenizle üye olabilirsiniz. E-posta ile açılan hesaplar, size gönderilen doğrulama bağlantısına tıklandıktan sonra kullanılabilir. Üyelik için Kullanım Koşulları ve KVKK Aydınlatma Metni onayı gerekir.</p></details>
-<details><summary>Üye olmadan neler yapabilirim?</summary><p>Bu tanıtım sayfasını ve yasal sayfaları üye olmadan gezebilirsiniz. Analiz başlatmak, varlık eklemek ve kişisel özellikleri kullanmak için giriş yapmanız gerekir.</p></details>
-<details><summary>Ücretsiz deneme var mı?</summary><p>Evet. Yeni hesaplar <span data-trial-days>3</span> gün boyunca sınırlı sayıda varlıkla tüm tarama türlerini ücretsiz deneyebilir. Kart bilgisi istenmez. Deneme bitince devam etmek için bir paket seçmeniz gerekir.</p></details>
-<details><summary>Ödeme ve paketler nasıl işliyor?</summary><p>Ödemeler PayTR güvenli ödeme sayfasında TL veya USD olarak alınır. Ödeme tek seferlik dönem bedelidir ve otomatik yenilenmez; süre dolmadan yeniden satın alarak uzatabilirsiniz. Yıllık ödemede indirimli fiyat uygulanır.</p></details>
-<details><summary>Verilerimi indirebilir veya silebilir miyim?</summary><p>Evet. Ayarlar sayfasından tüm verilerinizi indirebilir, hesabınızı ve bulutta saklanan tüm verilerinizi kalıcı olarak silebilirsiniz. Ayrıntılar için <a href="/gizlilik">Gizlilik Politikası</a> ve <a href="/kvkk">KVKK Aydınlatma Metni</a> sayfalarına bakın.</p></details>
-<details><summary>Telefondan kullanabilir miyim?</summary><p>Evet. DAC-WEB tarayıcıda çalışır ve telefonunuza uygulama gibi yüklenebilir; bildirimleri tarayıcınız üzerinden alabilirsiniz.</p></details>
-</div>
-</div>
-</section>
-
-<section class="lp-sec lp-final" aria-labelledby="lp-end-h">
-<div class="lp-wrap lp-center">
-<h2 id="lp-end-h">Varlıklarınızı bugün kontrol altına alın</h2>
-<p class="lp-sub">Ücretsiz hesap oluşturun, ilk analizinizi birkaç dakikada başlatın.</p>
-<div class="lp-cta"><a class="btn p" href="#kayit" data-login="register">Ücretsiz başla</a><a class="btn" href="#giris" data-login="login">Giriş yap</a></div>
-</div>
-</section>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="#anasayfa">HZ <span>Yazılım.</span></a><nav class="links" aria-label="Ana menü"><a href="#projeler">Projeler</a><a href="#hakkimda">Hakkımda</a><a href="#yaklasim">Yaklaşım</a><a href="#iletisim">İletişim</a></nav><a class="btn" href="mailto:hz.yazilimm@gmail.com">İletişime geç</a></div></header>
+<main id="anasayfa">
+<section class="hero"><div class="wrap"><div class="eyebrow"><i class="dot"></i> Bağımsız yazılım geliştirme</div><h1>Fikirleri <span class="gradient">işe yarayan</span><br> dijital ürünlere dönüştürüyorum.</h1><p class="lead">Merhaba, ben HZ Yazılım. Web ve mobil uygulamalar geliştiriyor; gerçek ihtiyaçlara odaklanan, sade ve sürdürülebilir dijital deneyimler tasarlıyorum.</p><div class="hero-actions"><a class="btn" href="#projeler">Projeleri keşfet&nbsp; ↘</a><a class="secondary" href="mailto:hz.yazilimm@gmail.com">Bir proje konuşalım</a></div><div class="meta"><span><b>Web</b> · Ürün geliştirme</span><span><b>Android</b> · Mobil uygulamalar</span><span><b>Odak</b> · Kullanıcı deneyimi</span></div></div></section>
+<section class="section" id="projeler"><div class="wrap"><div class="kicker">Seçili çalışmalar</div><h2>Üzerinde çalıştığım projeler</h2><p class="sub">Farklı ihtiyaçlar için geliştirdiğim ve geliştirmeye devam ettiğim dijital ürünlerden bazıları.</p><div class="grid">
+<article class="card"><span class="tag">Uygulama keşif platformu</span><h3>ApkRise</h3><p>Bağımsız geliştiricilerin uygulamalarını tanıtmasına ve test kullanıcılarına ulaşmasına yardımcı olan platform.</p></article>
+<article class="card"><span class="tag">Test topluluğu</span><h3>BetaLink</h3><p>Android uygulamalarının kapalı test süreçlerini ve test kullanıcılarıyla buluşmasını kolaylaştıran proje.</p></article>
+<article class="card"><span class="tag">Yaratıcı araçlar</span><h3>Novelis</h3><p>Yazarların fikirlerini, notlarını ve kaynaklarını düzenleyerek roman üretim sürecini desteklemeyi amaçlayan yapay zekâ destekli yazım projesi.</p></article>
+<article class="card"><span class="tag">İş yönetimi</span><h3>Servisim</h3><p>Servis ve filo operasyonlarını daha düzenli yönetmeye yönelik dijital çözüm.</p></article>
+</div></div></section>
+<section class="section" id="hakkimda"><div class="wrap about"><div><div class="kicker">Hakkımda</div><h2>Teknoloji, merak ve üretme isteği.</h2><p>HZ Yazılım çatısı altında fikirleri araştırıyor, prototiplerden kullanılabilir ürünlere uzanan geliştirme süreçleri yürütüyorum. Önceliğim yalnızca çalışan yazılım üretmek değil; anlaşılır, güvenilir ve zaman içinde geliştirilebilir ürünler ortaya koymak.</p></div><div class="principles" id="yaklasim"><div class="principle"><b>Önce gerçek ihtiyaç</b><span>Gereksiz karmaşıklık yerine kullanıcıya fayda sağlayan özellikler.</span></div><div class="principle"><b>Sade ve tutarlı deneyim</b><span>Mobilde ve webde anlaşılır arayüzler.</span></div><div class="principle"><b>Sağlam altyapı</b><span>Güvenlik, sürdürülebilirlik ve mevcut sistemleri koruma odağı.</span></div></div></div></section>
+<section class="section" id="iletisim"><div class="wrap"><div class="contact"><div><div class="kicker">İletişim</div><h2>Bir fikrin mi var?</h2><p>Proje, iş birliği veya sadece merhaba demek için e-posta gönderebilirsin.</p></div><a class="btn" href="mailto:hz.yazilimm@gmail.com">hz.yazilimm@gmail.com&nbsp; ↗</a></div></div></section>
 </main>
-
-<footer class="lp-foot">
-<div class="lp-wrap">
-<div class="lp-foot-top">
-<div><a class="lp-brand" href="/" aria-label="Digital Asset Center"><span class="logo"><i data-lucide="shield"></i></span><b>Digital Asset Center</b></a><p class="hint">Domain, SSL ve web sitesi takibi tek merkezde. Türkiye merkezli bağımsız yazılım stüdyosu HZ Yazılım tarafından geliştirilir.</p></div>
-<nav class="lp-foot-links" aria-label="Alt bağlantılar">
-<a href="/hakkimizda">Hakkımızda</a><a href="/iletisim">İletişim</a><a href="/gizlilik">Gizlilik Politikası</a><a href="/kullanim-kosullari">Kullanım Koşulları</a><a href="/kvkk">KVKK Aydınlatma</a><a href="/cerez-politikasi">Çerezler</a><a href="/kabul-edilebilir-kullanim">Kabul Edilebilir Kullanım</a><a href="/mesafeli-satis">Mesafeli Satış</a><a href="/iade-iptal">İptal ve İade</a><a href="#" data-cookie-settings>Çerez tercihleri</a>
-</nav>
-</div>
-<p class="hint lp-copy">© <span id="lp-year">2026</span> HZ Yazılım • <a href="mailto:hz.yazilimm@gmail.com">hz.yazilimm@gmail.com</a></p>
-</div>
-</footer>
-</div>
-
-<div id="login">
-<div class="lbox">
-<button class="lnk lp-back" id="lp-back" type="button">← Tanıtım sayfasına dön</button>
-<h1 class="cm-sr">Digital Asset Center</h1>
-<div class="dac-kare-wrap pixel-border" aria-hidden="true">
-<i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i>
-<div class="dac-kare">
-<div class="dk-top"><span class="dk-chips"><b class="a"></b>DOMAIN <b class="b"></b>SSL <b></b>SRV</span><span class="dk-rec"><i></i>REC</span></div>
-<div class="dk-mid">
-<div id="welcomeText"></div>
-<div id="brandText"><span id="brandTyped"></span><span id="cursor"></span></div>
-<div class="dk-sub">DIGITAL ASSET CENTER</div>
-</div>
-<div class="dk-bot">
-<div class="dk-row"><span>SYSTEM SCAN: RUNNING</span><span id="dkPct">0%</span></div>
-<div class="dk-bar"><i id="dkFill"></i></div>
-<div class="dk-st"><span>[DOMAIN &#10003;]</span><span>[SSL &#10003;]</span><span>[DNS &#10003;]</span><span>[READY]</span></div>
-</div>
-</div>
-</div><p>Devam etmek için giriş yapın<br><small class="hint">Giriş yaptığınızda yasal metinleri onaylamanız istenir.</small></p>
-<div id="lmsg" class="lp-lmsg" role="status"></div>
-<button class="btn p w" id="gbtn" type="button">Google ile giriş yap</button>
-<div class="or"><span>veya e-posta ile</span></div>
-<form id="eform" novalidate>
-<input class="field" id="lemail" aria-label="E-posta adresi" name="email" type="email" autocomplete="email" inputmode="email" placeholder="E-posta adresi" required>
-<input class="field" id="lpass" aria-label="Şifre" name="password" type="password" autocomplete="current-password" placeholder="Şifre (en az 8 karakter)" minlength="8" required>
-<button class="btn p w" id="ebtn" type="submit">E-posta ile giriş yap</button>
-<button class="btn w" id="rbtn" type="button">Hesap oluştur</button>
-<button class="lnk" id="fbtn" type="button">Şifremi unuttum</button>
-</form>
-<div id="lerr" class="hint" role="status"></div>
-<div class="langsw lp-login-lang" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
-<nav class="flinks" aria-label="Yasal bağlantılar"><a href="/hakkimizda">Hakkımızda</a> • <a href="/kvkk">KVKK Aydınlatma</a> • <a href="/gizlilik">Gizlilik</a> • <a href="/cerez-politikasi">Çerezler</a> • <a href="/kullanim-kosullari">Kullanım Koşulları</a> • <a href="/iletisim">İletişim</a> • <a href="#" data-cookie-settings>Çerez tercihleri</a></nav>
-</div>
-</div>
-<div id="cmodal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
-<div class="cm-box">
-<div class="cm-head"><h2 id="cm-title">Devam etmeden önce</h2><button type="button" class="cm-x" id="cm-x" aria-label="Kapat">&times;</button></div>
-<div class="cm-body" id="cm-body">
-<div class="cm-intro"><b>Endişelenecek bir şey yok.</b> dacweb.tr'yi kullanabilmeniz için yasal olarak göstermemiz gereken bilgilendirmeler aşağıdadır. Bunlar standart metinlerdir; verileriniz yalnızca hizmeti sunmak ve hesabınızı güvende tutmak için işlenir. Lütfen sayfayı aşağı kaydırarak okuyun; en altta onay kutusunu işaretleyip devam edebilirsiniz.</div>
-<div id="cm-docs" class="legal cm-docs">Metinler yükleniyor…</div>
-<label class="consent cm-ok"><input type="checkbox" id="cm-chk"><span>Yukarıdaki <b>Kullanım Koşulları</b>, <b>KVKK Aydınlatma Metni</b>, <b>Gizlilik Politikası</b>, <b>Çerez Politikası</b> (analitik ölçüm dahil) ve <b>Kabul Edilebilir Kullanım ve Tarama Yetkisi</b> metinlerini okudum, anladım ve tümünü kabul ediyorum.</span></label>
-<div class="cm-act"><button class="btn" id="cm-no" type="button">Vazgeç</button><button class="btn p" id="cm-yes" type="button" disabled>Onayla ve devam et</button></div>
-<div id="cm-hint" class="hint" role="status"></div>
-</div>
-</div>
-</div>
-<div id="busy"></div>
-<div id="shade"></div>
-<aside id="side"></aside>
-<div id="main">
-  <header id="top">
-    <button class="ib" data-act="menu" aria-label="Menü"><i data-lucide="menu"></i></button>
-    <div class="search"><i data-lucide="search"></i><input id="q" aria-label="Varlık ara" placeholder="Varlık, domain..." autocomplete="off"><kbd>Ctrl K</kbd><div id="sres" class="drop"></div></div>
-    <div class="rel"><button class="ib" data-act="bell" aria-label="Bildirimler"><i data-lucide="bell"></i><span id="dot"></span></button><div id="bell" class="drop right"></div></div>
-    <button class="avatar" id="av" data-act="goto" data-to="settings"></button>
-  </header>
-  <main id="view"></main>
-</div>
-<div id="modal"><div class="box" id="box"></div></div>
-<div id="toast"></div>
-<script src="/js/lucide.min.js?v=0.462.0" defer></script>
-<script src="/js/config.js?v=20261101a" defer></script>
-<script src="/js/company.js?v=20261025c" defer></script>
-<script src="/js/plans.js?v=20261025b" defer></script>
-<script src="/js/cookie-consent.js?v=20261101a" defer></script>
-<script src="/js/app.js?v=20261101d" defer></script>
-<script src="/js/app-analysis.js?v=20261030d" defer></script>
-<script src="/js/app-main.js?v=20261101d" defer></script>
-<script src="/js/app-bulk.js?v=20261101d" defer></script>
-<script src="/js/app-admin.js?v=20261101b" defer></script>
-<script src="/js/app-admin-ops.js?v=20261101b" defer></script>
-<script src="/js/app-support.js?v=20261029b" defer></script>
-<script src="/js/landing.js?v=20261101b" defer></script>
-<script type="module" src="/js/login.js?v=20261101e"></script>
-<script src="/js/sw-register.js?v=20261025b" defer></script>
-<noscript><p>Digital Asset Center, HZ Yazılım tarafından geliştirilen dijital varlık takip uygulamasıdır. Uygulama JavaScript ve giriş gerektirir. Herkese açık bilgi: <a href="/hakkimizda">Hakkımızda</a>, <a href="/kvkk">KVKK</a>, <a href="/gizlilik">Gizlilik</a>, <a href="/iletisim">İletişim</a>.</p></noscript>
-</body>
-</html>
+<footer><div class="wrap foot"><span>© <span id="year"></span> HZ Yazılım. Tüm hakları saklıdır.</span><span><a href="https://github.com/hz-yazilim" rel="me">GitHub</a> · <a href="mailto:hz.yazilimm@gmail.com">E-posta</a></span></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body></html>
