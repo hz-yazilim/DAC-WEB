@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Search, ChevronDown, Copy, Check, Sparkles, Gamepad2, Globe, Wrench, Smartphone, Send, Mail, Github, Shield, Swords, MapPin, BatteryCharging, Wand2, Rocket, Trophy } from "lucide-react";
+import { Search, ChevronDown, Copy, Check, Sparkles, Gamepad2, Globe, Smartphone, Send, Mail, Github, Shield, Swords, MapPin, BatteryCharging, Wand2, Rocket, Trophy } from "lucide-react";
 const flameUrl = "/assets/hero-karakter-mor-aura.webp";
 const cityUrl = "/assets/anime-sehir-gece.webp";
 
@@ -57,7 +57,7 @@ export default function App(){
   useEffect(()=>{ const line=typeLines[typeIdx]; let i=0; let pause=0; setTyped(""); const id=window.setInterval(()=>{ i++; setTyped(line.slice(0,i)); if(i>=line.length){ window.clearInterval(id); pause=window.setTimeout(()=>setTypeIdx((typeIdx+1)%typeLines.length),2600); } },34); return ()=>{ window.clearInterval(id); window.clearTimeout(pause); }; },[typeIdx]);
 
   const filtered=episodes.filter(e=>(filter==="Tümü"||e.cat===filter)&&(e.title+" "+e.short).toLowerCase().includes(query.toLowerCase()));
-  const tilt=(e:React.MouseEvent<HTMLDivElement>)=>{ const el=e.currentTarget; const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*10).toFixed(2)}deg) translateY(-5px)`; };
+  const tilt=(e:React.MouseEvent<HTMLElement>)=>{ const el=e.currentTarget; const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*10).toFixed(2)}deg) translateY(-5px)`; };
   const untilt=(e:React.MouseEvent<HTMLDivElement>)=>{ e.currentTarget.style.transform=""; };
   const copyMail=async()=>{ try{ await navigator.clipboard.writeText("merhaba@dacweb.tr"); setCopied(true); window.setTimeout(()=>setCopied(false),2200); } catch { window.location.href="mailto:merhaba@dacweb.tr"; } };
   const sendMessage=(e:React.FormEvent)=>{ e.preventDefault(); if(!form.name.trim()||!form.message.trim()){ setFormState({type:"err",text:"Lütfen isim ve mesaj alanlarını doldur."}); return; } const subject=encodeURIComponent("dacweb.tr iletişim formu"); const body=encodeURIComponent(`İsim: ${form.name.trim()}\n\nMesaj:\n${form.message.trim()}`); setFormState({type:"ok",text:"E-posta uygulaman açılıyor. Mesajın oradan gönderilecek."}); window.location.href=`mailto:merhaba@dacweb.tr?subject=${subject}&body=${body}`; };
