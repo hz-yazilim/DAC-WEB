@@ -42,6 +42,7 @@ export default function App(){
   const [typed,setTyped]=useState("");
   const cursorRef=useRef<HTMLDivElement>(null);
   const canvasRef=useRef<HTMLCanvasElement>(null);
+  const skillsRef=useRef<HTMLDivElement>(null);
 
   useEffect(()=>{
     const move=(e:MouseEvent)=>{ if(cursorRef.current) cursorRef.current.style.transform=`translate(${e.clientX-160}px,${e.clientY-160}px)`; };
