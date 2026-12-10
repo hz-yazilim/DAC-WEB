@@ -1,23 +1,23 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Search, Zap, Play, ChevronDown, Copy, Check, Sparkles, Gamepad2, Globe, Wrench, Smartphone, Send, Mail, Instagram, Github, Twitter, Shield, Swords, MapPin, Heart, BatteryCharging, Wand2, Rocket, Timer, Trophy } from "lucide-react";
-import flameUrl from "container:///mnt/data/src/assets/bfcabd45c2e8514a-image_9fbdfbbd4e86.webp";
-import cityUrl from "container:///mnt/data/src/assets/d3f0bc4782b2457c-image_e7a0b523fa38.webp";
+import { Search, ChevronDown, Copy, Check, Sparkles, Gamepad2, Globe, Wrench, Smartphone, Send, Mail, Github, Shield, Swords, MapPin, BatteryCharging, Wand2, Rocket, Trophy } from "lucide-react";
+const flameUrl = "/assets/hero-karakter-mor-aura.webp";
+const cityUrl = "/assets/anime-sehir-gece.webp";
 
-type Episode = { id:number; title:string; cat:"Uygulama"|"Web"|"Oyun"|"Araç"; rank:"S"|"A"|"B"; power:number; icon:React.ReactNode; short:string; long:string; tech:string[] };
+type Episode = { id:number; title:string; cat:"Uygulama"|"Web"|"Oyun"|"Araç"; icon:React.ReactNode; short:string; long:string; tech:string[] };
 const episodes: Episode[] = [
-  {id:1,title:"BetaLink",cat:"Uygulama",rank:"S",power:92,icon:<Smartphone/>,short:"Test kullanıcısı bulma ve test süreci.",long:"BetaLink, yeni bir uygulamayı gerçek insanlarla buluşturan test evreni. Başvuru, geri bildirim ve test akışı tek bir hikâyede toplanıyor. Geliştirici, testçisini beklemiyor; evren onu buluyor.",tech:["Flutter","Supabase","Test"]},
-  {id:2,title:"Varlık Merkezi",cat:"Web",rank:"S",power:88,icon:<Globe/>,short:"Dijital varlık takip paneli.",long:"Varlık Merkezi, dijital dünyada sahip olduğun her şeyi tek haritada toplar. Değer, durum ve geçmiş; karanlık bir kontrol panelinde ışık gibi görünür.",tech:["Web","Panel","Veri"]},
-  {id:3,title:"HZ Shield",cat:"Uygulama",rank:"A",power:84,icon:<Shield/>,short:"Reklam engelleyici + mini oyun.",long:"HZ Shield hem rahatsız edici reklamları keser hem de bekleme anını oyuna çevirir. Koruma ve eğlence aynı bölümde buluşur.",tech:["Uygulama","Güvenlik","Oyun"]},
-  {id:4,title:"Servisim Nerede",cat:"Uygulama",rank:"A",power:76,icon:<MapPin/>,short:"Servis takip.",long:"Servisim Nerede, sabah trafiğinde kaybolan servisi canlı bir rotaya dönüştürür. Bekleme süresi artık belirsiz değil; haritada akan bir ışık.",tech:["Harita","Canlı Takip"]},
-  {id:5,title:"ApkRise",cat:"Web",rank:"S",power:90,icon:<Rocket/>,short:"Yeni uygulamaları keşfetme.",long:"ApkRise, henüz kimsenin fark etmediği yeni uygulamaları sahneye çıkarır. Keşif, liste değil; her gün açılan yeni bir kapı.",tech:["Keşif","Web","İçerik"]},
-  {id:6,title:"Piksel Savaşları",cat:"Oyun",rank:"B",power:68,icon:<Swords/>,short:"360° savunma oyunu.",long:"Piksel Savaşları, her yönden gelen dalgalara karşı tek başına bir kale savunması. 360 derecelik arena, hızlı refleks ve akıllı savunma ister.",tech:["Oyun","360°","Aksiyon"]},
+  {id:1,title:"BetaLink",cat:"Uygulama",icon:<Smartphone/>,short:"Uygulama geliştiricileri ve kapalı test kullanıcılarını buluşturan platform.",long:"BetaLink, Android geliştiricilerinin kapalı test süreçlerini düzenlemesine ve test kullanıcılarıyla buluşmasına yardımcı olur.",tech:["Android","Supabase","Kapalı Test"]},
+  {id:2,title:"Varlık Merkezi",cat:"Web",icon:<Globe/>,short:"Dijital varlıkları tek noktadan izlemek için geliştirilen web paneli.",long:"Varlık Merkezi; web sitesi, domain ve diğer dijital varlıkların durumunu takip etmeye yönelik bir kontrol paneli projesidir.",tech:["Web","Güvenlik","İzleme"]},
+  {id:3,title:"HzShield",cat:"Uygulama",icon:<Shield/>,short:"DNS tabanlı reklam, takipçi ve zararlı alan adı engelleme uygulaması.",long:"HzShield, Android Private DNS ve yerel VPN seçenekleriyle reklamları, takipçileri ve zararlı alan adlarını filtrelemeyi hedefler.",tech:["Android","Kotlin","DNS"]},
+  {id:4,title:"Servisim",cat:"Uygulama",icon:<MapPin/>,short:"Servis ve araç süreçlerini kolaylaştırmaya yönelik yönetim uygulaması.",long:"Servisim; servis işletmeleri için araç, sürücü ve operasyon yönetimini kolaylaştırmayı amaçlayan bir projedir. Harita entegrasyonu geliştirme planındadır.",tech:["Android","Operasyon","Harita"]},
+  {id:5,title:"ApkRise",cat:"Web",icon:<Rocket/>,short:"Yeni uygulamaları keşfetme ve geliştiricileri test kullanıcılarıyla buluşturma platformu.",long:"ApkRise, yayınlanmış uygulamaların keşfedilmesini ve geliştirme aşamasındaki uygulamaların test kullanıcılarına ulaşmasını kolaylaştırır.",tech:["Web","Uygulama Keşfi","Topluluk"]},
+  {id:6,title:"Piksel Savaşları",cat:"Oyun",icon:<Swords/>,short:"Geliştirme aşamasındaki 2D aksiyon ve savunma oyunu.",long:"Piksel Savaşları, farklı yönlerden gelen dalgalara karşı refleks ve strateji gerektiren bir oyun fikridir.",tech:["Unity","2D","Oyun"]},
 ];
 const skills = [
-  {name:"Flutter",level:85,desc:"Telefon uygulaması"},
-  {name:"Web",level:90,desc:"Hızlı ve sinematik arayüz"},
-  {name:"Supabase",level:75,desc:"Veri ve kullanıcı akışı"},
-  {name:"UI Tasarım",level:80,desc:"Neon, derinlik ve ritim"},
-  {name:"Oyun Mantığı",level:70,desc:"Döngü, ödül ve zorluk"},
+  {name:"Android Geliştirme",desc:"Kotlin, Jetpack Compose ve mobil ürünler"},
+  {name:"Web Geliştirme",desc:"Modern arayüzler ve web uygulamaları"},
+  {name:"Backend & Veri",desc:"Supabase, API ve veritabanı akışları"},
+  {name:"Ürün Tasarımı",desc:"Kullanıcı deneyimi ve arayüz tasarımı"},
+  {name:"Oyun Geliştirme",desc:"2D oyun mantığı ve prototipleme"},
 ];
 const typeLines = ["Bir fikri alıyorum > kodluyorum > yayına çıkarıyorum...", "Karanlık ekran. Bir ışık yanıyor. Yeni bölüm başlıyor.", "Telefon elimde, fikir evrende. Kod benim kılıcım."];
 const shootingStars = [
@@ -30,21 +30,6 @@ const shootingStars = [
 ];
 const embers = Array.from({length:14},(_,i)=>({left:`${8+((i*61)%82)}%`,size:3+((i*7)%5),delay:`${(i*0.55)%4.6}s`,duration:`${3.8+((i*13)%18)/10}s`}));
 
-async function api(action:string, args:Record<string,unknown>){
-  const res = await fetch("actions", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({action, args})});
-  const json = await res.json().catch(()=>({}));
-  if(!res.ok || json.error) throw new Error(json.error || "Bağlantı kurulamadı");
-  return json.data;
-}
-
-function useCount(target:number, active:boolean){
-  const [v,setV]=useState(0);
-  useEffect(()=>{ if(!active) return; let raf=0; const start=performance.now();
-    const tick=(t:number)=>{ const p=Math.min(1,(t-start)/1200); setV(Math.round(target*(1-Math.pow(1-p,3)))); if(p<1) raf=requestAnimationFrame(tick); };
-    raf=requestAnimationFrame(tick); return ()=>cancelAnimationFrame(raf);
-  },[active,target]); return v;
-}
-
 export default function App(){
   const [power,setPower]=useState<"purple"|"blue">("purple");
   const [filter,setFilter]=useState("Tümü");
@@ -53,17 +38,10 @@ export default function App(){
   const [copied,setCopied]=useState(false);
   const [form,setForm]=useState({name:"",message:""});
   const [formState,setFormState]=useState<{type:"ok"|"err"|"";text:string}>({type:"",text:""});
-  const [busy,setBusy]=useState(false);
-  const [signals,setSignals]=useState(0);
-  const [skillsOn,setSkillsOn]=useState(false);
   const [typeIdx,setTypeIdx]=useState(0);
   const [typed,setTyped]=useState("");
   const cursorRef=useRef<HTMLDivElement>(null);
   const canvasRef=useRef<HTMLCanvasElement>(null);
-  const skillsRef=useRef<HTMLDivElement>(null);
-  const projects=useCount(12, true);
-  const live=useCount(6, true);
-  const passion=useCount(100, true);
 
   useEffect(()=>{
     const move=(e:MouseEvent)=>{ if(cursorRef.current) cursorRef.current.style.transform=`translate(${e.clientX-160}px,${e.clientY-160}px)`; };
@@ -76,15 +54,13 @@ export default function App(){
     const draw=()=>{ ctx.clearRect(0,0,w,h); pts.forEach(p=>{ p.y-=p.v; if(p.y<0)p.y=1; const x=p.x*w,y=p.y*h; ctx.beginPath(); ctx.arc(x,y,p.s,0,Math.PI*2); ctx.fillStyle=p.s>1.4?`rgba(255,46,154,${p.a})`:`rgba(139,92,255,${p.a})`; ctx.fill(); }); raf=requestAnimationFrame(draw); };
     draw(); return ()=>{cancelAnimationFrame(raf); window.removeEventListener("resize",resize)};
   },[]);
-  useEffect(()=>{ const ob=new IntersectionObserver(([e])=>setSkillsOn(e.isIntersecting),{threshold:.25}); if(skillsRef.current) ob.observe(skillsRef.current); return ()=>ob.disconnect(); },[]);
-  useEffect(()=>{ const line=typeLines[typeIdx]; let i=0; setTyped(""); const id=setInterval(()=>{ i++; setTyped(line.slice(0,i)); if(i>=line.length){ clearInterval(id); setTimeout(()=>setTypeIdx((typeIdx+1)%typeLines.length),2600); } },34); return ()=>clearInterval(id); },[typeIdx]);
-  useEffect(()=>{ api("records.list",{collection:"contact_messages"}).then((d:any)=>setSignals(Array.isArray(d?.records)?d.records.length:0)).catch(()=>setSignals(0)); },[]);
+  useEffect(()=>{ const line=typeLines[typeIdx]; let i=0; let pause=0; setTyped(""); const id=window.setInterval(()=>{ i++; setTyped(line.slice(0,i)); if(i>=line.length){ window.clearInterval(id); pause=window.setTimeout(()=>setTypeIdx((typeIdx+1)%typeLines.length),2600); } },34); return ()=>{ window.clearInterval(id); window.clearTimeout(pause); }; },[typeIdx]);
 
   const filtered=episodes.filter(e=>(filter==="Tümü"||e.cat===filter)&&(e.title+" "+e.short).toLowerCase().includes(query.toLowerCase()));
   const tilt=(e:React.MouseEvent<HTMLDivElement>)=>{ const el=e.currentTarget; const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*8).toFixed(2)}deg) rotateY(${(x*10).toFixed(2)}deg) translateY(-5px)`; };
   const untilt=(e:React.MouseEvent<HTMLDivElement>)=>{ e.currentTarget.style.transform=""; };
-  const copyMail=()=>{ const ta=document.createElement("textarea"); ta.value="merhaba@dacweb.tr"; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); setCopied(true); setTimeout(()=>setCopied(false),2200);}catch{setCopied(false);} ta.remove(); };
-  const sendMessage=async(e:React.FormEvent)=>{ e.preventDefault(); if(!form.name.trim()||!form.message.trim()){ setFormState({type:"err",text:"İsim ve mesaj gerekli."}); return; } setBusy(true); setFormState({type:"",text:""}); const key=`msg-${Date.now()}-${Math.random().toString(36).slice(2,8)}`; try{ await api("records.create",{collection:"contact_messages",value:{name:form.name.trim(),message:form.message.trim(),created_at:new Date().toISOString()},idempotency_key:key}); const d:any=await api("records.list",{collection:"contact_messages"}).catch(()=>null); if(d?.records) setSignals(d.records.length); setFormState({type:"ok",text:"Mesaj ışınlandı. Lonca sinyalini aldı."}); setForm({name:"",message:""}); }catch(err){ setFormState({type:"err",text:err instanceof Error?err.message:"Sinyal ulaşmadı. Tekrar dene."}); } finally{setBusy(false);} };
+  const copyMail=async()=>{ try{ await navigator.clipboard.writeText("merhaba@dacweb.tr"); setCopied(true); window.setTimeout(()=>setCopied(false),2200); } catch { window.location.href="mailto:merhaba@dacweb.tr"; } };
+  const sendMessage=(e:React.FormEvent)=>{ e.preventDefault(); if(!form.name.trim()||!form.message.trim()){ setFormState({type:"err",text:"Lütfen isim ve mesaj alanlarını doldur."}); return; } const subject=encodeURIComponent("dacweb.tr iletişim formu"); const body=encodeURIComponent(`İsim: ${form.name.trim()}\n\nMesaj:\n${form.message.trim()}`); setFormState({type:"ok",text:"E-posta uygulaman açılıyor. Mesajın oradan gönderilecek."}); window.location.href=`mailto:merhaba@dacweb.tr?subject=${subject}&body=${body}`; };
 
   return <div data-safe-area-inset-root data-power={power} className="min-h-[100dvh] w-full overflow-x-clip bg-[var(--bg)] text-[var(--ink)]" style={{boxSizing:"border-box",paddingTop:"var(--safe-area-inset-top)"}}>
     <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0 opacity-80" aria-hidden="true" />
@@ -124,13 +100,9 @@ export default function App(){
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#FF2E9A]/50 bg-black/35 px-3 py-1.5 font-mono2 text-[10px] font-bold tracking-wider text-[#FF9BD0] backdrop-blur-sm sm:text-xs"><span className="h-2 w-2 rounded-full bg-[#FF2E9A]" style={{animation:"pulseDot 1.5s infinite"}} />YENİ BÖLÜM YAYINDA - SEZON 2026</div>
             <h1 className="hero-title display text-[clamp(3rem,10vw,7.2rem)]"><span className="block text-white drop-shadow-[0_0_28px_rgba(139,92,255,.3)]">FİKİRDEN</span><span className="grad-text block" style={{filter:"drop-shadow(0 0 24px rgba(255,122,26,.52)) drop-shadow(0 6px 22px rgba(0,0,0,.6))"}}>EFSANEYE.</span></h1>
             <p className="caret mt-6 min-h-[58px] max-w-[620px] font-mono2 text-sm leading-6 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.9)] sm:min-h-[48px] sm:text-base" aria-live="polite">{typed}</p>
-            <p className="mt-3 max-w-[600px] text-base leading-7 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.9)] sm:text-lg">Tek kişilik stüdyo. Telefonda fikirden uygulamaya, uygulamadan efsaneye.</p>
+            <p className="mt-3 max-w-[600px] text-base leading-7 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,.9)] sm:text-lg">Uygulama, web ve oyun fikirlerini tasarımdan ürüne dönüştüren bağımsız yazılım stüdyosu.</p>
             <div className="mt-7 flex flex-wrap gap-3"><a href="#bolumler" className="neon-btn rounded-full px-6 py-3.5 text-sm font-bold">▶ Bölümleri İzle</a><a href="#gucler" className="ghost-btn rounded-full bg-black/25 px-6 py-3.5 text-sm font-bold backdrop-blur-sm">⚡ Gücümü Gör</a></div>
-            <div className="mt-9 grid max-w-[580px] grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-black/35 backdrop-blur-sm">
-              <div className="p-4 text-center"><div className="font-display text-2xl font-black text-white sm:text-3xl">{projects}+</div><div className="mt-1 text-[10px] tracking-widest text-white/70">PROJE</div></div>
-              <div className="p-4 text-center"><div className="font-display text-2xl font-black text-[#2E9DFF] sm:text-3xl">{live}</div><div className="mt-1 text-[10px] tracking-widest text-white/70">YAYINDA</div></div>
-              <div className="p-4 text-center"><div className="font-display text-2xl font-black text-[#FF2E9A] sm:text-3xl">%{passion}</div><div className="mt-1 text-[10px] tracking-widest text-white/70">TUTKU</div></div>
-            </div>
+            <div className="mt-9 grid max-w-[580px] grid-cols-3 gap-2 sm:gap-3"><div className="rounded-2xl border border-white/10 bg-black/35 p-3 text-center backdrop-blur-sm sm:p-4"><Smartphone className="mx-auto h-5 w-5 text-[#FF2E9A]" /><div className="mt-2 text-[10px] font-bold tracking-widest text-white/80 sm:text-xs">MOBİL</div></div><div className="rounded-2xl border border-white/10 bg-black/35 p-3 text-center backdrop-blur-sm sm:p-4"><Globe className="mx-auto h-5 w-5 text-[#2E9DFF]" /><div className="mt-2 text-[10px] font-bold tracking-widest text-white/80 sm:text-xs">WEB</div></div><div className="rounded-2xl border border-white/10 bg-black/35 p-3 text-center backdrop-blur-sm sm:p-4"><Gamepad2 className="mx-auto h-5 w-5 text-[#B79CFF]" /><div className="mt-2 text-[10px] font-bold tracking-widest text-white/80 sm:text-xs">OYUN</div></div></div>
           </div>
         </div>
         <div className="relative border-y border-[#8B5CFF]/30 bg-[#0B061B] px-4 py-3"><p className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-display text-[11px] font-bold tracking-[.18em] text-white/75 sm:text-sm"><span>YENİ UYGULAMA</span><span className="text-[#FF2E9A]">•</span><span>YENİ FİKİR</span><span className="text-[#FF2E9A]">•</span><span>YENİ BÖLÜM</span><span className="text-[#FF2E9A]">•</span><span>DACWEB.TR</span><span className="text-[#FF2E9A]">•</span><span>ANIME</span><span className="text-[#FF2E9A]">•</span><span>CODE</span><span className="text-[#FF2E9A]">•</span><span>FİKİRDEN EFSANEYE</span></p></div>
@@ -141,12 +113,12 @@ export default function App(){
         <div className="mt-7 flex flex-wrap gap-2">{["Tümü","Uygulama","Web","Oyun","Araç"].map(c=><button key={c} onClick={()=>setFilter(c)} className={`pill rounded-full px-4 py-2 text-xs font-bold sm:text-sm ${filter===c?"active":""}`}>{c}</button>)}</div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((ep,i)=><article key={ep.id} onMouseMove={tilt} onMouseLeave={untilt} className="card glass relative overflow-hidden rounded-3xl p-5">
-            <div className="flex items-start justify-between"><span className="font-mono2 text-xs tracking-[.2em] text-[#B79CFF]">EP.{String(ep.id).padStart(2,"0")}</span><div className="flex items-center gap-2"><span className="rounded-full border border-white/15 bg-white/5 px-2 py-1 text-[10px] font-bold">ÖRNEK</span><span className={`grid h-8 w-8 place-items-center rounded-full text-xs font-black ${ep.rank==="S"?"bg-[#FFD23F] text-black shadow-[0_0_22px_#FFD23F]":ep.rank==="A"?"bg-[#2E9DFF] text-white":"bg-white/20 text-white"}`}> {ep.rank}</span></div></div>
+            <div className="flex items-start justify-between"><span className="font-mono2 text-xs tracking-[.2em] text-[#B79CFF]">EP.{String(ep.id).padStart(2,"0")}</span><span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-bold text-white/75">{ep.cat}</span></div>
             <div className="mt-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8B5CFF]/30 to-[#FF2E9A]/20 text-3xl text-[#D7C8FF] [&>svg]:h-8 [&>svg]:w-8">{ep.icon}</div>
             <h3 className="mt-4 font-display text-xl font-bold leading-tight">{ep.title}</h3><p className="mt-2 min-h-[42px] text-sm leading-6 text-white/65 [overflow-wrap:anywhere]">{ep.short}</p>
-            <div className="mt-4 flex items-center justify-between text-xs font-bold"><span>GÜÇ</span><span className="text-[#72C7FF]">%{ep.power}</span></div><div className="bar mt-2"><div style={{width:`${ep.power}%`}} /></div>
+            
             <div className="mt-4 flex flex-wrap gap-1.5">{ep.tech.map(t=><span key={t} className="rounded-full bg-white/7 px-2 py-1 text-[10px] text-white/65">{t}</span>)}</div>
-            {open===ep.id && <div className="mt-5 border-t border-white/10 pt-4"><p className="text-sm leading-6 text-white/75 [overflow-wrap:anywhere]">{ep.long}</p><div className="mt-4 flex flex-wrap gap-2"><a href="#iletisim" className="neon-btn rounded-full px-4 py-2 text-xs font-bold">Projeyi Aç</a><a href="#iletisim" className="ghost-btn rounded-full px-4 py-2 text-xs font-bold">Detay</a></div></div>}
+            {open===ep.id && <div className="mt-5 border-t border-white/10 pt-4"><p className="text-sm leading-6 text-white/75 [overflow-wrap:anywhere]">{ep.long}</p></div>}
             <button onClick={()=>setOpen(open===ep.id?null:ep.id)} className="mt-5 flex w-full items-center justify-between rounded-xl bg-white/5 px-3 py-2.5 text-xs font-bold hover:bg-white/10" aria-expanded={open===ep.id}><span>{open===ep.id?"Bölümü kapat":"Bölüm detayını aç"}</span><ChevronDown className={`h-4 w-4 transition-transform ${open===ep.id?"rotate-180":""}`} /></button>
           </article>)}
         </div>
@@ -157,7 +129,7 @@ export default function App(){
       <section id="gucler" className="relative overflow-hidden border-y border-white/10 bg-[#0B061B]/70 py-16 sm:py-24">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_.8fr]">
           <div ref={skillsRef}><div className="flex items-end gap-3"><h2 className="display text-[clamp(2.2rem,6vw,4.4rem)]">GÜÇLERİM</h2><span className="mb-2 text-4xl text-[#FF2E9A]">能力</span></div><p className="mt-3 text-[var(--muted)]">Seviye atlamak tesadüf değil; her gece yeni bir bölüm yazılıyor.</p>
-            <div className="mt-9 space-y-6">{skills.map(s=><div key={s.name} className="group"><div className="mb-2 flex items-end justify-between"><div><span className="font-display text-base font-bold">{s.name}</span><span className="ml-2 text-xs text-white/50">{s.desc}</span></div><span className="font-mono2 text-sm font-bold text-[#72C7FF]">Lv.{s.level}</span></div><div className="bar !h-3 group-hover:shadow-[0_0_20px_rgba(46,157,255,.25)]"><div style={{width:skillsOn?`${s.level}%`:"0%"}} /></div></div>)}</div>
+            <div className="mt-9 grid gap-3 sm:grid-cols-2">{skills.map(s=><div key={s.name} className="glass rounded-2xl p-4"><h3 className="font-display text-sm font-bold">{s.name}</h3><p className="mt-2 text-sm leading-6 text-white/60">{s.desc}</p></div>)}</div>
           </div>
           <div className="grid content-start gap-4">
             <div className="glass rounded-3xl p-5"><Rocket className="text-[#FF2E9A]" /><h3 className="mt-3 font-display text-lg font-bold">Hız</h3><p className="mt-1 text-sm text-white/65">Fikirden yayına 1 gece.</p></div>
@@ -168,10 +140,10 @@ export default function App(){
       </section>
 
       <section id="gorev" className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-24">
-        <h2 className="display text-[clamp(2.2rem,6vw,4.4rem)]">GÜNCEL GÖREV <span className="grad-text">クエスト</span></h2>
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
-          <article className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8"><div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[#FF2E9A] opacity-25 blur-3xl" /><span className="rounded-full bg-[#FF2E9A] px-3 py-1 font-mono2 text-[10px] font-black tracking-widest">AKTİF GÖREV</span><h3 className="mt-5 font-display text-2xl font-bold leading-tight sm:text-3xl">dacweb.tr&apos;yi kişisel siteye çevir</h3><p className="mt-3 text-white/65">Ödül: <strong className="text-[#FFD23F]">+1000 XP</strong> • Yeni evren açılıyor.</p><div className="mt-6 flex justify-between text-xs font-bold"><span>İLERLEME</span><span>%80</span></div><div className="bar mt-2 !h-3.5"><div style={{width:"80%"}} /></div><div className="mt-5 flex flex-wrap gap-2"><span className="rounded-full border border-white/15 px-3 py-1.5 text-xs">Tasarım %100</span><span className="rounded-full border border-white/15 px-3 py-1.5 text-xs">Kod %80</span><span className="rounded-full border border-white/15 px-3 py-1.5 text-xs">Yayın: Sırada</span></div></article>
-          <div><h3 className="mb-4 font-mono2 text-xs font-bold tracking-[.2em] text-white/60">TAMAMLANAN GÖREVLER</h3><div className="space-y-3">{[["10 Ara 2026","dacweb.tr dönüşümü başladı","+250 XP"],["05 Ara 2026","Yeni fikir robotu","+180 XP"],["28 Kas 2026","Mini oyun denendi","+120 XP"]].map(([d,t,xp])=><div key={t} className="glass flex items-center gap-3 rounded-2xl px-4 py-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#2E9DFF]/20 text-[#72C7FF]"><Check className="h-4 w-4" /></span><div className="min-w-0 flex-1"><p className="text-sm font-bold [overflow-wrap:anywhere]">{t}</p><p className="text-xs text-white/50">{d}</p></div><span className="shrink-0 font-mono2 text-xs font-bold text-[#FFD23F]">{xp}</span></div>)}</div><div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#FFD23F]/30 bg-[#FFD23F]/10 px-4 py-3 text-sm"><Trophy className="h-5 w-5 text-[#FFD23F]" /> Lonca sinyali: <strong>{signals} mesaj</strong> kaydedildi.</div></div>
+        <h2 className="display text-[clamp(2.2rem,6vw,4.4rem)]">ÜRETİM <span className="grad-text">DÖNGÜSÜ</span></h2>
+        <p className="mt-3 max-w-2xl text-[var(--muted)]">Bir fikri kullanılabilir ürüne dönüştürürken izlenen sade yol.</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {[{n:"01",t:"Fikir",d:"İhtiyacı ve çözülmesi gereken problemi netleştir."},{n:"02",t:"Geliştirme",d:"Arayüzü, uygulama mantığını ve veri akışını kur."},{n:"03",t:"İyileştirme",d:"Gerçek kullanım geri bildirimleriyle ürünü geliştir."}].map(item=><article key={item.n} className="glass rounded-3xl p-6"><span className="font-mono2 text-xs tracking-widest text-[#FF9BD0]">{item.n}</span><h3 className="mt-4 font-display text-xl font-bold">{item.t}</h3><p className="mt-3 text-sm leading-6 text-white/65">{item.d}</p></article>)}
         </div>
       </section>
 
@@ -180,16 +152,16 @@ export default function App(){
         <div className="relative mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-24"><div className="max-w-3xl"><h2 className="display text-[clamp(2.3rem,7vw,5.2rem)]">LONCAYA <span className="grad-text">KATIL</span></h2><p className="mt-4 text-xl text-white/75">Birlikte bir bölüm yazalım mı?</p></div>
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             <div className="space-y-3"><button onClick={copyMail} className="glass flex w-full items-center justify-between rounded-2xl p-4 text-left hover:border-[#FF2E9A]/60"><span className="flex items-center gap-3"><Mail className="text-[#FF2E9A]" /><span><span className="block text-sm font-bold">E-posta Kopyala</span><span className="text-xs text-white/55 [overflow-wrap:anywhere]">merhaba@dacweb.tr</span></span></span>{copied?<Check className="text-emerald-400" />:<Copy className="h-4 w-4" />}</button>{copied && <p className="pl-1 text-sm font-bold text-emerald-300">Kopyalandı!</p>}
-              <a href="#iletisim" className="glass flex items-center gap-3 rounded-2xl p-4 hover:border-[#FF2E9A]/60"><Instagram className="text-pink-400" /><span className="text-sm font-bold">Instagram</span><span className="ml-auto text-xs text-white/45">@dacweb.tr</span></a>
-              <a href="#iletisim" className="glass flex items-center gap-3 rounded-2xl p-4 hover:border-[#2E9DFF]/60"><Twitter className="text-sky-400" /><span className="text-sm font-bold">X</span><span className="ml-auto text-xs text-white/45">@dacwebtr</span></a>
-              <a href="#iletisim" className="glass flex items-center gap-3 rounded-2xl p-4 hover:border-white/40"><Github className="text-white" /><span className="text-sm font-bold">GitHub</span><span className="ml-auto text-xs text-white/45">dacweb</span></a>
-              <p className="pt-2 text-xs leading-5 text-white/50">Örnek verilerle dolu, sonra gerçeklerinle değiştiririz.</p>
+              
+              
+              <a href="https://github.com/hz-yazilim" target="_blank" rel="noreferrer" className="glass flex items-center gap-3 rounded-2xl p-4 hover:border-white/40"><Github className="text-white" /><span className="text-sm font-bold">GitHub</span><span className="ml-auto text-xs text-white/45">hz-yazilim</span></a>
+              <p className="pt-2 text-xs leading-5 text-white/50">Form gönderildiğinde e-posta uygulaman açılır; mesajın e-posta üzerinden gönderilir.</p>
             </div>
-            <form onSubmit={sendMessage} className="glass rounded-[1.8rem] p-5 sm:p-6"><label className="mb-2 block font-mono2 text-xs font-bold tracking-widest text-white/60">İSİM</label><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm" placeholder="Karakter adın" /><label className="mb-2 mt-5 block font-mono2 text-xs font-bold tracking-widest text-white/60">MESAJ</label><textarea value={form.message} onChange={e=>setForm({...form,message:e.target.value})} rows={5} className="w-full resize-none rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm [overflow-wrap:anywhere]" placeholder="Yeni bölüm fikrin ne?" /><button disabled={busy} className="neon-btn mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-sm font-black disabled:opacity-60">{busy?"IŞINLANIYOR...":"MESAJI GÖNDER"} <Send className="h-4 w-4" /></button>{formState.text && <p role="status" className={`mt-3 text-center text-sm font-bold ${formState.type==="ok"?"text-emerald-300":"text-[#FF9BD0]"}`}>{formState.text}</p>}</form>
+            <form onSubmit={sendMessage} className="glass rounded-[1.8rem] p-5 sm:p-6"><label htmlFor="contact-name" className="mb-2 block font-mono2 text-xs font-bold tracking-widest text-white/60">İSİM</label><input id="contact-name" required autoComplete="name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm" placeholder="Adın" /><label htmlFor="contact-message" className="mb-2 mt-5 block font-mono2 text-xs font-bold tracking-widest text-white/60">MESAJ</label><textarea id="contact-message" required value={form.message} onChange={e=>setForm({...form,message:e.target.value})} rows={5} className="w-full resize-none rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-sm [overflow-wrap:anywhere]" placeholder="Mesajını yaz..." /><button className="neon-btn mt-5 flex w-full items-center justify-center gap-2 rounded-full py-4 text-sm font-black">E-POSTA İLE GÖNDER <Send className="h-4 w-4" /></button>{formState.text && <p role="status" className={`mt-3 text-center text-sm font-bold ${formState.type==="ok"?"text-emerald-300":"text-[#FF9BD0]"}`}>{formState.text}</p>}</form>
           </div>
         </div>
       </section>
     </main>
-    <footer className="relative z-10 overflow-hidden border-t border-white/10"><img src={cityUrl} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-25" /><div className="absolute inset-0 bg-[#07040F]/72" /><div className="relative mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-7 sm:px-6"><span className="font-display text-sm font-black">dacweb<span className="text-[#FF2E9A]">.tr</span> © 2026</span><p className="text-xs text-white/60">Digital App &amp; Cloud Web • Bu site bir anime evreninde kodlandı.</p><span className="flex items-center gap-2 font-mono2 text-[10px] tracking-widest text-white/50"><Sparkles className="h-3.5 w-3.5 text-[#FFD23F]" /> SEZON 2026 • 冒険</span></div></footer>
+    <footer className="relative z-10 overflow-hidden border-t border-white/10"><img src={cityUrl} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-25" /><div className="absolute inset-0 bg-[#07040F]/72" /><div className="relative mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-7 sm:px-6"><span className="font-display text-sm font-black">dacweb<span className="text-[#FF2E9A]">.tr</span> © 2026</span><p className="text-xs text-white/60">Digital App &amp; Cloud Web • Dijital ürünler ve yazılım geliştirme.</p><span className="flex items-center gap-2 font-mono2 text-[10px] tracking-widest text-white/50"><Sparkles className="h-3.5 w-3.5 text-[#FFD23F]" /> SEZON 2026 • 冒険</span></div></footer>
   </div>;
 }

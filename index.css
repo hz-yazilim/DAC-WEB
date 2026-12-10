@@ -134,3 +134,5 @@ input:focus,textarea:focus{border-color:var(--aura-2)!important;box-shadow:0 0 0
   .shooting-star,.flame-orb,.flame-core,.ember{animation:none}
   .shooting-star,.ember{opacity:0}
 }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
