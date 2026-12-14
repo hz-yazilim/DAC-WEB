@@ -99,7 +99,7 @@ drop trigger if exists on_auth_user_created_dacweb on auth.users;
 create trigger on_auth_user_created_dacweb after insert on auth.users
 for each row execute function api_private.on_user_created();
 
-create or replace function api_private.check_api_rate_limit(p_api_key_id uuid, p_limit integer default 60, p_window_seconds integer default 60)
+create or replace function public.check_api_rate_limit(p_api_key_id uuid, p_limit integer default 60, p_window_seconds integer default 60)
 returns boolean
 language plpgsql
 security definer
@@ -169,10 +169,10 @@ begin
 end;
 $$;
 
-revoke all on function api_private.check_api_rate_limit(uuid, integer, integer) from public, anon, authenticated;
+revoke all on function public.check_api_rate_limit(uuid, integer, integer) from public, anon, authenticated;
 revoke all on function api_private.consume_api_credit(uuid, uuid, text, bigint) from public, anon, authenticated;
 revoke all on function api_private.settle_api_usage(uuid, text, integer, text) from public, anon, authenticated;
-grant execute on function api_private.check_api_rate_limit(uuid, integer, integer) to service_role;
+grant execute on function public.check_api_rate_limit(uuid, integer, integer) to service_role;
 grant execute on function api_private.consume_api_credit(uuid, uuid, text, bigint) to service_role;
 grant execute on function api_private.settle_api_usage(uuid, text, integer, text) to service_role;
 
