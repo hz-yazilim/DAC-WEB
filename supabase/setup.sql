@@ -48,6 +48,7 @@ create table if not exists public.credit_ledger (
   created_at timestamptz not null default now()
 );
 create index if not exists credit_ledger_user_created_idx on public.credit_ledger(user_id, created_at desc);
+create unique index if not exists credit_ledger_signup_bonus_unique on public.credit_ledger(user_id) where reason = 'signup_bonus';
 create table if not exists api_private.rate_limits (
   api_key_id uuid not null references public.api_keys(id) on delete cascade,
   window_start timestamptz not null,
@@ -91,6 +92,9 @@ begin
   insert into public.credit_accounts(user_id, balance)
   values (new.id, 1000)
   on conflict (user_id) do nothing;
+  insert into public.credit_ledger(user_id, amount, reason)
+  values (new.id, 1000, 'signup_bonus')
+  on conflict (user_id) where reason = 'signup_bonus' do nothing;
   return new;
 end;
 $$;
@@ -106,6 +110,10 @@ on conflict (id) do nothing;
 insert into public.credit_accounts(user_id, balance)
 select id, 1000 from auth.users
 on conflict (user_id) do nothing;
+insert into public.credit_ledger(user_id, amount, reason)
+select u.id, 1000, 'signup_bonus' from auth.users u
+where not exists (select 1 from public.credit_ledger l where l.user_id = u.id and l.reason = 'signup_bonus')
+on conflict (user_id) where reason = 'signup_bonus' do nothing;
 
 create or replace function public.check_api_rate_limit(p_api_key_id uuid, p_limit integer default 60, p_window_seconds integer default 60)
 returns boolean
