@@ -17,7 +17,7 @@ export default async function handler(req: any, res: any) {
       const active = await supabaseRequest(`/rest/v1/api_keys?user_id=eq.${user.id}&revoked_at=is.null&select=id`);
       if (Array.isArray(active) && active.length >= 10) return json(res, 409, { success: false, error: { code: "KEY_LIMIT_REACHED", message: "En fazla 10 aktif API anahtarı oluşturabilirsiniz." } });
       const secret = createApiKeySecret();
-      const rows = await supabaseRequest("/rest/v1/api_keys", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify([{ user_id: user.id, name, key_prefix: secret.slice(0, 18), key_hash: hashApiKey(secret) }]) });
+      const rows = await supabaseRequest("/rest/v1/api_keys", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify([{ user_id: user.id, name, key_prefix: secret.slice(0, 18), key_hash: await hashApiKey(secret) }]) });
       const created = Array.isArray(rows) ? rows[0] : rows;
       return json(res, 201, { success: true, key: secret, metadata: { id: created.id, name: created.name, key_prefix: created.key_prefix, created_at: created.created_at }, warning: "Bu anahtar yalnızca şimdi gösterilir. Güvenli bir yerde saklayın." });
     }
