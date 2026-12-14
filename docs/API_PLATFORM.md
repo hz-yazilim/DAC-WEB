@@ -30,8 +30,8 @@ No tool in this first release fetches arbitrary URLs or executes user-supplied c
 3. Configure these Vercel server-side environment variables for Production and Preview:
    - `SUPABASE_URL`
    - `SUPABASE_PUBLISHABLE_KEY` (or legacy `SUPABASE_ANON_KEY`)
-   - `SUPABASE_SERVICE_ROLE_KEY`
-4. Never add the service-role key to a `VITE_*` variable or browser bundle.
+   - `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`)
+4. Never add the secret/service-role key to a `VITE_*` variable or browser bundle.
 5. Configure Supabase Auth providers and redirect URLs for `https://dacweb.tr` and the Vercel preview domains.
 
 New accounts receive 1,000 starter credits. The rate limit is 60 tool executions per API key per minute. Failed executions are refunded through a database transaction.
