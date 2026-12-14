@@ -146,7 +146,7 @@ begin
 end;
 $$;
 
-create or replace function api_private.settle_api_usage(p_usage_id uuid, p_status text, p_duration_ms integer, p_error_code text default null)
+create or replace function public.settle_api_usage(p_usage_id uuid, p_status text, p_duration_ms integer, p_error_code text default null)
 returns void
 language plpgsql
 security definer
@@ -171,10 +171,10 @@ $$;
 
 revoke all on function public.check_api_rate_limit(uuid, integer, integer) from public, anon, authenticated;
 revoke all on function public.consume_api_credit(uuid, uuid, text, bigint) from public, anon, authenticated;
-revoke all on function api_private.settle_api_usage(uuid, text, integer, text) from public, anon, authenticated;
+revoke all on function public.settle_api_usage(uuid, text, integer, text) from public, anon, authenticated;
 grant execute on function public.check_api_rate_limit(uuid, integer, integer) to service_role;
 grant execute on function public.consume_api_credit(uuid, uuid, text, bigint) to service_role;
-grant execute on function api_private.settle_api_usage(uuid, text, integer, text) to service_role;
+grant execute on function public.settle_api_usage(uuid, text, integer, text) to service_role;
 
 -- The RPC endpoints are in a non-exposed schema. Use the schema-qualified names
 -- in the Vercel server functions and grant service_role only.
