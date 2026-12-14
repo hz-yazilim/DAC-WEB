@@ -121,7 +121,7 @@ begin
 end;
 $$;
 
-create or replace function api_private.consume_api_credit(p_user_id uuid, p_api_key_id uuid, p_tool_name text, p_cost bigint)
+create or replace function public.consume_api_credit(p_user_id uuid, p_api_key_id uuid, p_tool_name text, p_cost bigint)
 returns table(usage_id uuid, remaining_credits bigint)
 language plpgsql
 security definer
@@ -170,10 +170,10 @@ end;
 $$;
 
 revoke all on function public.check_api_rate_limit(uuid, integer, integer) from public, anon, authenticated;
-revoke all on function api_private.consume_api_credit(uuid, uuid, text, bigint) from public, anon, authenticated;
+revoke all on function public.consume_api_credit(uuid, uuid, text, bigint) from public, anon, authenticated;
 revoke all on function api_private.settle_api_usage(uuid, text, integer, text) from public, anon, authenticated;
 grant execute on function public.check_api_rate_limit(uuid, integer, integer) to service_role;
-grant execute on function api_private.consume_api_credit(uuid, uuid, text, bigint) to service_role;
+grant execute on function public.consume_api_credit(uuid, uuid, text, bigint) to service_role;
 grant execute on function api_private.settle_api_usage(uuid, text, integer, text) to service_role;
 
 -- The RPC endpoints are in a non-exposed schema. Use the schema-qualified names
