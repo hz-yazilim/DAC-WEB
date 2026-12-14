@@ -58,7 +58,7 @@ Content-Type: application/json
 - Credit deduction and usage creation are atomic database operations.
 - Failed tool executions are refunded.
 - RLS is enabled on user-owned tables; key rows are not readable by client roles.
-- The credit and rate-limit RPC functions live in a non-exposed schema and are executable only by `service_role`.
+- Internal rate-limit storage and the auth trigger live in a non-exposed schema. The PostgREST RPC entrypoints are in `public`, but EXECUTE is revoked from `PUBLIC`, `anon` and `authenticated` and granted only to `service_role`.
 
 ## Not yet configured
 
