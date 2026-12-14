@@ -1,6 +1,6 @@
 const baseUrl = () => process.env.SUPABASE_URL?.replace(/\/$/, "");
 const anonKey = () => process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
-const serviceKey = () => process.env.SUPABASE_SERVICE_ROLE_KEY;
+const serviceKey = () => process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 export function hasSupabaseConfig() {
   return Boolean(baseUrl() && anonKey() && serviceKey());
@@ -13,7 +13,8 @@ export async function supabaseRequest(path: string, options: RequestInit = {}, p
   const key = privileged ? serviceKey()! : anonKey()!;
   const headers = new Headers(options.headers || {});
   headers.set("apikey", key);
-  headers.set("Authorization", `Bearer ${key}`);
+  if (key.startsWith("sb_secret_")) headers.delete("Authorization");
+  else headers.set("Authorization", `Bearer ${key}`);
   headers.set("Content-Type", "application/json");
   const response = await fetch(`${baseUrl()}${path}`, { ...options, headers });
   const raw = await response.text();
