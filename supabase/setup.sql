@@ -99,6 +99,14 @@ drop trigger if exists on_auth_user_created_dacweb on auth.users;
 create trigger on_auth_user_created_dacweb after insert on auth.users
 for each row execute function api_private.on_user_created();
 
+-- Backfill accounts for users who already existed before this setup was run.
+insert into public.profiles(id, display_name)
+select id, coalesce(raw_user_meta_data->>'full_name', raw_user_meta_data->>'name') from auth.users
+on conflict (id) do nothing;
+insert into public.credit_accounts(user_id, balance)
+select id, 1000 from auth.users
+on conflict (user_id) do nothing;
+
 create or replace function public.check_api_rate_limit(p_api_key_id uuid, p_limit integer default 60, p_window_seconds integer default 60)
 returns boolean
 language plpgsql
@@ -136,7 +144,7 @@ begin
     set balance = balance - p_cost, updated_at = now()
     where user_id = p_user_id and balance >= p_cost
     returning balance into v_balance;
-  if not found then raise exception 'INSUFFICIENT_CREDITS'; end if;
+  if not found then return; end if;
   insert into public.api_usage(user_id, api_key_id, tool_name, credits_charged, status)
     values (p_user_id, p_api_key_id, p_tool_name, p_cost, 'pending')
     returning id into v_usage_id;
@@ -176,5 +184,5 @@ grant execute on function public.check_api_rate_limit(uuid, integer, integer) to
 grant execute on function public.consume_api_credit(uuid, uuid, text, bigint) to service_role;
 grant execute on function public.settle_api_usage(uuid, text, integer, text) to service_role;
 
--- The RPC endpoints are in a non-exposed schema. Use the schema-qualified names
--- in the Vercel server functions and grant service_role only.
+-- These RPCs are in public so PostgREST can route them. EXECUTE is revoked
+-- from PUBLIC/anon/authenticated and granted only to service_role.
