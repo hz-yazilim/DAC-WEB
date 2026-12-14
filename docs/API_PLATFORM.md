@@ -29,7 +29,7 @@ No tool in this first release fetches arbitrary URLs or executes user-supplied c
 2. Run `supabase/setup.sql` once in the Supabase SQL Editor.
 3. Configure these Vercel server-side environment variables for Production and Preview:
    - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_PUBLISHABLE_KEY` (or legacy `SUPABASE_ANON_KEY`)
    - `SUPABASE_SERVICE_ROLE_KEY`
 4. Never add the service-role key to a `VITE_*` variable or browser bundle.
 5. Configure Supabase Auth providers and redirect URLs for `https://dacweb.tr` and the Vercel preview domains.
